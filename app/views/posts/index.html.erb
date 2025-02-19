@@ -1,0 +1,14 @@
+<%= render 'search_form' %>
+
+<%= link_to 'New Post', new_post_path %><br >
+<% if @posts.any? %>
+    <% @posts.each do |post| %>
+        Tile: <%= post.title %><br>
+        Content: <%= post.content %>
+        <%= link_to 'Edit Post', edit_post_path(post) %>
+        <div>---------------------------------</div>
+    <% end %>
+<% else %>
+    <h2>No post has been created so far.</h2>
+    <%= link_to 'New Post', new_post_path %>
+<% end %>
